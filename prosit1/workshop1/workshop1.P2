@@ -1,0 +1,65 @@
+#include
+
+class Fraction
+{
+private:
+    int numerateur;
+    int denominateur;
+
+public:
+    Fraction()
+    {
+        numerateur = 1;
+        denominateur = 1;
+    }
+
+    Fraction(int num, int den)
+    {
+        numerateur = num;
+        denominateur = den;
+    }
+
+    int getNumerateur()
+    {
+        return numerateur;
+    }
+
+    int getDenominateur()
+    {
+        return denominateur;
+    }
+
+    Fraction add(Fraction f)
+    {
+        return Fraction(
+            numerateur * f.denominateur +
+            f.numerateur * denominateur,
+            denominateur * f.denominateur
+        );
+    }
+
+    Fraction minus(Fraction f)
+    {
+        return Fraction(
+            numerateur * f.denominateur -
+            f.numerateur * denominateur,
+            denominateur * f.denominateur
+        );
+    }
+
+    Fraction multiply(Fraction f)
+    {
+        return Fraction(
+            numerateur * f.numerateur,
+            denominateur * f.denominateur
+        );
+    }
+
+    Fraction divide(Fraction f)
+    {
+        return Fraction(
+            numerateur * f.denominateur,
+            denominateur * f.numerateur
+        );
+    }
+};
