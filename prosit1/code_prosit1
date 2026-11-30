@@ -1,0 +1,44 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Personnage
+{
+private:
+    string nom;
+    int niveau;
+
+public:
+    Personnage(string n, int niv)
+    {
+        nom = n;
+        niveau = niv;
+    }
+
+    void afficher()
+    {
+        cout << "Nom : " << nom << endl;
+        cout << "Niveau : " << niveau << endl;
+    }
+
+    void monterNiveau()
+    {
+        niveau++;
+    }
+};
+
+int main()
+{
+    Personnage joueur("Kevin", 1);
+
+    joueur.afficher();
+
+    joueur.monterNiveau();
+
+    cout << "\nApres progression :" << endl;
+
+    joueur.afficher();
+
+    return 0;
+}
