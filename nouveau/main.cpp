@@ -7,6 +7,7 @@
 #include "actiondemarrer.h"
 #include "cellulejeu.h"
 #include "actionpause.h"
+#include "celluleobstacle.h"
 
 int main()
 {
@@ -141,7 +142,18 @@ int main()
                     )
                 );
 
-                if(
+                CelluleObstacle* obstacle =
+    dynamic_cast<CelluleObstacle*>(
+        grille.obtenirCellule(i,j)
+    );
+                
+                if(obstacle !=nullptr)
+                {
+                    cellule.setFillColor(
+                        sf::Color::Red
+                    );
+                }
+                else if(
                     grille
                         .obtenirCellule(
                             i,
@@ -166,7 +178,7 @@ int main()
                 );
 
                 cellule.setOutlineColor(
-                    sf::Color(180,180,180)
+                    sf::Color(220,220,220)
                 );
 
                 window.draw(cellule);

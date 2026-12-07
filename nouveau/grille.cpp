@@ -1,6 +1,7 @@
 #include "grille.h"
 #include "cellulejeu.h"
 #include "regle.h"
+#include "celluleobstacle.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -31,10 +32,23 @@ Grille::~Grille()
 void Grille::creerCellules()
 {
     cellules.resize(nbLignes);
-
     for(int i=0;i<nbLignes;i++)
+{
+    for(int j=0;j<nbColonnes;j++)
     {
-        for(int j=0;j<nbColonnes;j++)
+
+if(rand() % 50 == 0)
+
+        {
+            cellules[i].push_back(
+                new CelluleObstacle(
+                    i,
+                    j,
+                    true
+                )
+            );
+        }
+        else
         {
             cellules[i].push_back(
                 new CelluleJeu(
@@ -46,7 +60,7 @@ void Grille::creerCellules()
         }
     }
 }
-
+}
 void Grille::initialiserAleatoire()
 {
     srand(time(nullptr));
@@ -65,29 +79,49 @@ void Grille::initialiserAleatoire()
 
 void Grille::lierVoisins()
 {
-    for(int i=0;i<nbLignes;i++)
+    
+    for(int i = 0; i < nbLignes; i++)
     {
-        for(int j=0;j<nbColonnes;j++)
+        for(int j = 0; j < nbColonnes; j++)
         {
-            for(int di=-1;di<=1;di++)
+            CelluleJeu* celluleCourante =
+                dynamic_cast<CelluleJeu*>(
+                    cellules[i][j]
+                );
+
+            if(celluleCourante == nullptr)
             {
-                for(int dj=-1;dj<=1;dj++)
+                continue;
+            }
+
+            for(int di = -1; di <= 1; di++)
+            {
+                for(int dj = -1; dj <= 1; dj++)
                 {
-                    if(di==0 && dj==0)
-                        continue;
-
-                    int ni=i+di;
-                    int nj=j+dj;
-
-                    if(ni>=0 &&
-                       ni<nbLignes &&
-                       nj>=0 &&
-                       nj<nbColonnes)
+                    if(di == 0 && dj == 0)
                     {
-                        cellules[i][j]
+                        continue;
+                    }
+
+                    int ni =
+                        (i + di + nbLignes)
+                        % nbLignes;
+
+                    int nj =
+                        (j + dj + nbColonnes)
+                        % nbColonnes;
+
+                    CelluleJeu* voisin =
+                        dynamic_cast<CelluleJeu*>(
+                            cellules[ni][nj]
+                        );
+
+                    if(voisin != nullptr)
+                    {
+                        celluleCourante
                             ->getVoisinage()
                             .ajouterVoisin(
-                                cellules[ni][nj]
+                                voisin
                             );
                     }
                 }
@@ -95,6 +129,7 @@ void Grille::lierVoisins()
         }
     }
 }
+
 
 void Grille::prochaineGeneration()
 {
@@ -115,7 +150,7 @@ void Grille::prochaineGeneration()
     }
 }
 
-CelluleJeu*
+Cellule*
 Grille::obtenirCellule(
     int ligne,
     int colonne)
@@ -124,7 +159,7 @@ Grille::obtenirCellule(
 }
 
 std::vector<
-    std::vector<CelluleJeu*>
+    std::vector<Cellule*>
 >& Grille::getCellules()
 {
     return cellules;

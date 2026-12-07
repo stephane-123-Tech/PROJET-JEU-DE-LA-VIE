@@ -2,6 +2,7 @@
 #define GRILLE_H
 
 #include <vector>
+#include "cellule.h"
 
 class CelluleJeu;
 class Regle;
@@ -14,7 +15,7 @@ private:
     int nbColonnes;
 
     std::vector<
-        std::vector<CelluleJeu*>
+        std::vector<Cellule*>
     > cellules;
 
     Regle* regle;
@@ -37,14 +38,14 @@ public:
 
     void prochaineGeneration();
 
-    CelluleJeu*
+    Cellule*
     obtenirCellule(
         int ligne,
         int colonne
     );
 
     std::vector<
-        std::vector<CelluleJeu*>
+        std::vector<Cellule*>
     >& getCellules();
 
     int getNbLignes() const;

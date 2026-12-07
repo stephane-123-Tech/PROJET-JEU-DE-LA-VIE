@@ -18,7 +18,8 @@ actiondemarrer.cpp \
 actionpause.cpp \
 actionreset.cpp \
 actiongenerationsuivante.cpp \
-actionaleatoire.cpp
+actionaleatoire.cpp \
+celluleobstacle.cpp \
 
 OBJ = $(SRC:.cpp=.o)
 
