@@ -1,16 +1,13 @@
 # Jeu de la vie (C++ / SFML)
 
-Implémentation orientée objet du jeu de la vie de Conway, réalisée dans le cadre du projet de POO.
+Implémentation orientée POO en C++ du jeu de la vie de Conway, réalisée dans le cadre du projet de POO.
 Le programme lit un état initial dans un fichier, puis fait évoluer la grille soit dans une
 fenêtre graphique (SFML), soit dans le terminal.
 
 ## Prérequis
 
 - Un compilateur C++17 (`g++`) et `make`
-- **SFML 3.x** (uniquement pour le mode graphique). L'API de SFML 3 diffère de SFML 2
-  (par exemple `pollEvent()` renvoie un `std::optional`), le code ne compile pas avec SFML 2.
-
-Les tests unitaires et le mode console n'ont pas besoin de SFML.
+- Il faut aussi la bibliothèque SFML pour pouvoir jouer au jeu avec le mode graphique, car c'est elle qui permet de créer la grille 2D. Les tests unitaires et le mode console n'ont pas besoin de SFML.
 
 ## Compilation
 
@@ -24,18 +21,14 @@ make re       # recompile tout
 
 ## Utilisation
 
-```
-./jeuDeLaVie <fichier> [options]
-```
+Il y a un menu qui s'affiche au démarrage qui permet à l'utilisateur de choisir le mode de je qu'il veut:
 
-Sans option de mode, un **menu** s'affiche au démarrage :
-
-```
 Jeu de la vie - choisissez le mode :
   1. Graphique (fenetre SFML)
-  2. Console : animation et fichiers de sortie
+  2. Console 
   3. Console interactif (jouer au clavier)
-```
+
+l'utilisateur peut également choisir pluiseurs options lorqu'il exécute le programme dans le terminal :
 
 | Option          | Effet                                                                          |
 |-----------------|--------------------------------------------------------------------------------|
@@ -61,16 +54,16 @@ Exemples :
 
 ## Format du fichier d'entrée
 
-La première ligne donne `lignes colonnes`, suivie de la matrice des états :
+La première ligne donne indique les lignes et les colonnes, puis on y voit la "grille" :
 
-```
+
 5 10
 0 0 1 0 0 0 0 0 0 0
 0 0 0 1 0 0 0 0 0 0
 0 1 1 1 0 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
-```
+
 
 | Valeur | Signification                                  |
 |--------|------------------------------------------------|
@@ -81,7 +74,7 @@ La première ligne donne `lignes colonnes`, suivie de la matrice des états :
 
 Un obstacle ne change jamais d'état, mais il compte comme voisin selon son état.
 Un fichier invalide (valeur interdite, valeurs manquantes ou en trop, dimensions incorrectes)
-est refusé avec un message d'erreur.
+est refusé avec un message d'erreur. Le joueur choisi peut choisir le nombre de lignes et de colonnes qu'il veut, sinon des valeurs sont appliqués par défaut.
 
 ## Les trois modes
 
@@ -95,13 +88,12 @@ La simulation démarre au lancement. Le titre de la fenêtre indique l'itératio
 | `N`               | génération suivante (une seule)               |
 | `R`               | vider la grille                               |
 | `A`               | remplir la grille au hasard                   |
-| Haut / Bas        | accélérer / ralentir                          |
+| Flèche :Haut / Bas        | accélérer / ralentir                          |
 | Clic gauche       | faire naître une cellule                      |
 | Clic droit        | faire mourir une cellule                      |
 
 Noir : cellule vivante. Blanc : cellule morte. Rouge foncé : obstacle vivant.
-Rouge clair : obstacle mort. La simulation se met en pause quand l'automate n'évolue plus
-ou quand `--max` est atteint.
+Rouge clair : obstacle mort. La simulation se met en pause quand l'automate n'évolue plus c'est-à-dire qu'aucune nouvelle forme ne se créer ou quand `--max` est atteint.
 
 ### Mode console (animation)
 
@@ -124,7 +116,7 @@ La grille s'affiche avec ses numéros de lignes et de colonnes, puis on tape une
 | `ligne colonne`   | change l'état d'une cellule (ex. `3 5`)         |
 | `q`               | quitter                                         |
 
-Ce mode n'écrit pas de fichiers de sortie.
+Pour passer à la génération suivant nous sommes obligé d'appuyer sur entrée, c'est ce qui le différencie du mode console de base.
 
 ## Architecture
 
@@ -163,7 +155,7 @@ non torique, obstacles vivants et morts, règle HighLife et refus d'un fichier i
 
 ## Choix et limites
 
-- La règle de base est celle de Conway, sans tore ni obstacles. Ces deux extensions sont
+- La règle de base est celle de Conway, sans grille torique ni obstacles. Ces deux bonus sont
   optionnelles (`--torique`, valeurs `2`/`3` dans le fichier ou `--obstacles`).
 - Dans les fichiers de sortie, un obstacle vivant est écrit `1` et un obstacle mort `0`.
 - Le format `2`/`3` pour les obstacles est une extension du format imposé.
@@ -172,4 +164,5 @@ non torique, obstacles vivants et morts, règle HighLife et refus d'un fichier i
 
 ## Auteurs
 
-À compléter.
+Maëlys LE TIEC
+Stéphane ESSOME ESSOME
