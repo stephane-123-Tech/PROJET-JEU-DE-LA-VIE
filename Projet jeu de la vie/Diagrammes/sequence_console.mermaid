@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant M as main
+    participant CH as ChargeurGrille
+    participant G as Grille
+    participant S as Simulation
+    participant MC as ModeConsole
+    participant EX as ExporteurGrille
+
+    U->>M: ./jeuDeLaVie fichier --console n
+    M->>M: lireOptions()
+    M->>CH: charger(chemin, regle, torique)
+    CH->>CH: depuisFlux() : lire et valider le fichier
+    CH->>G: new Grille(lignes, colonnes, regle, torique)
+    G->>G: creerCellules()
+    G->>G: lierVoisins()
+    CH->>G: naitre() / remplacerParObstacle() selon les valeurs
+    opt au moins un obstacle
+        CH->>G: lierVoisins()
+    end
+    CH-->>M: grille
+    M->>S: new Simulation(grille)
+    M->>MC: new ModeConsole(simulation, fichier, n)
+    M->>MC: executer()
+    MC->>EX: creerDossierSortie(fichier)
+    EX-->>MC: dossier
+    MC->>S: setIterationMax(n)
+    loop tant que estTerminee() est faux
+        MC->>S: generationSuivante()
+        S->>G: prochaineGeneration()
+        G-->>S: a change (oui / non)
+        S->>S: iteration++, stable si rien n'a change
+        MC->>EX: exporter(grille, iteration_k.txt)
+    end
+    MC-->>U: bilan (nombre d'itérations, dossier de sortie)

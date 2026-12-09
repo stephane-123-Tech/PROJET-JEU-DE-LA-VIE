@@ -1,0 +1,61 @@
+flowchart TD
+    debut(["Début : ./jeuDeLaVie fichier options"])
+    opt["Lire les options<br/>(--console, --max, --torique, --obstacles, --highlife)"]
+    optOk{"Options valides ?"}
+    usage["Afficher l'erreur et l'usage"]
+    charger["Ouvrir et lire le fichier<br/>(lignes colonnes + matrice)"]
+    fichOk{"Fichier valide ?"}
+    erreurFich["Afficher l'erreur<br/>(fichier absent, valeur interdite, données manquantes...)"]
+    creer["Créer la Grille<br/>(cellules, obstacles 2 et 3, voisins)"]
+    obst{"Option --obstacles ?"}
+    ajouterObst["Ajouter des obstacles aléatoires<br/>et relier les voisins"]
+    sim["Créer la Simulation"]
+    mode{"Mode console ?"}
+    fin(["Fin"])
+
+    subgraph CONSOLE["Mode console"]
+        cMax["Fixer le nombre maximal d'itérations n"]
+        cDossier["Créer le dossier nom_du_fichier_out"]
+        cTerm{"Simulation terminée ?<br/>(n atteint ou automate stable)"}
+        cGen["Calculer la génération suivante"]
+        cExp["Écrire iteration_k.txt"]
+        cMsg["Afficher le bilan"]
+    end
+
+    subgraph GRAPHIQUE["Mode graphique"]
+        gOuvrir["Ouvrir la fenêtre"]
+        gDem["Démarrer la simulation"]
+        gOuv{"Fenêtre ouverte ?"}
+        gEvt["Traiter les événements<br/>(clic, touches : Espace, N, R, A, Haut, Bas)"]
+        gTemps{"Intervalle de temps écoulé ?"}
+        gMaj["Mettre à jour la simulation"]
+        gEnCours{"En cours ?"}
+        gGen["Calculer la génération suivante"]
+        gTerm{"Simulation terminée ?"}
+        gPause["Passer en pause"]
+        gAff["Afficher la grille"]
+    end
+
+    debut --> opt --> optOk
+    optOk -- non --> usage --> fin
+    optOk -- oui --> charger --> fichOk
+    fichOk -- non --> erreurFich --> fin
+    fichOk -- oui --> creer --> obst
+    obst -- oui --> ajouterObst --> sim
+    obst -- non --> sim
+    sim --> mode
+
+    mode -- oui --> cMax --> cDossier --> cTerm
+    cTerm -- non --> cGen --> cExp --> cTerm
+    cTerm -- oui --> cMsg --> fin
+
+    mode -- non --> gOuvrir --> gDem --> gOuv
+    gOuv -- oui --> gEvt --> gTemps
+    gTemps -- oui --> gMaj --> gEnCours
+    gTemps -- non --> gAff
+    gEnCours -- oui --> gGen --> gTerm
+    gEnCours -- non --> gAff
+    gTerm -- oui --> gPause --> gAff
+    gTerm -- non --> gAff
+    gAff --> gOuv
+    gOuv -- non --> fin

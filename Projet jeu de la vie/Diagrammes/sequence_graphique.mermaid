@@ -1,0 +1,55 @@
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant MG as ModeGraphique
+    participant V as VueSFML
+    participant A as ActionPause ou ActionDemarrer
+    participant S as Simulation
+    participant G as Grille
+    participant C as CelluleJeu
+    participant R as Regle
+    participant VO as Voisinage
+
+    Note over MG,S: La simulation démarre au lancement
+    MG->>A: demarrer.executer(simulation)
+    A->>S: demarrer()
+
+    U->>V: appui sur Espace
+    MG->>V: evenementSuivant()
+    V-->>MG: KeyPressed(Espace)
+    MG->>S: estEnCours()
+    alt en cours
+        MG->>A: pause.executer(simulation)
+        A->>S: pause()
+    else en pause
+        MG->>A: demarrer.executer(simulation)
+        A->>S: demarrer()
+    end
+
+    Note over MG,S: Quand l'intervalle de temps est écoulé
+    MG->>S: mettreAJour()
+    alt enCours
+        S->>S: generationSuivante()
+        S->>G: prochaineGeneration()
+        loop pour chaque cellule
+            G->>C: calculerEtatSuivant()
+            C->>R: calculerEtat(cellule)
+            R->>C: compterVoisinsVivants()
+            C->>VO: compterVoisinsVivants()
+            VO-->>C: nombre de voisins vivants
+            C-->>R: nombre de voisins vivants
+            R-->>C: vivante ou morte
+        end
+        loop pour chaque cellule
+            G->>C: appliquerEtatSuivant()
+        end
+        G-->>S: a change (oui / non)
+        S->>S: iteration++, stable si rien n'a change
+        opt simulation terminée
+            S->>S: enCours = faux
+        end
+    end
+
+    MG->>V: afficher(grille)
+    V->>G: obtenirCellule(i, j) pour chaque case
+    V-->>U: grille dessinée dans la fenêtre
