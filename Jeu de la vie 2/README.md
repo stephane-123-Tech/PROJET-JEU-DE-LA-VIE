@@ -165,4 +165,5 @@ non torique, obstacles vivants et morts, règle HighLife et refus d'un fichier i
 ## Auteurs
 
 Maëlys LE TIEC
+
 Stéphane ESSOME ESSOME
