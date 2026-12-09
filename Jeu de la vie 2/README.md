@@ -58,10 +58,15 @@ La première ligne donne indique les lignes et les colonnes, puis on y voit la "
 
 
 5 10
+
 0 0 1 0 0 0 0 0 0 0
+
 0 0 0 1 0 0 0 0 0 0
+
 0 1 1 1 0 0 0 0 0 0
+
 0 0 0 0 0 0 0 0 0 0
+
 0 0 0 0 0 0 0 0 0 0
 
 
