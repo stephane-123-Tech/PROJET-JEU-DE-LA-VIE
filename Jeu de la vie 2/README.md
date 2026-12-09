@@ -171,5 +171,4 @@ non torique, obstacles vivants et morts, règle HighLife et refus d'un fichier i
 - Dimensions maximales d'un fichier : 2000 × 2000.
 
 ## Auteurs
-
-À compléter.
+Stéphane & Maelys.
